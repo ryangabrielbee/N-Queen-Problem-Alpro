@@ -1,0 +1,63 @@
+import time
+
+N = 4  # jumlah ratu (bisa diganti)
+
+board = [["." for _ in range(N)] for _ in range(N)]
+
+def print_board():
+    for row in board:
+        print(" ".join(row))
+    print("\n" + "-" * 10 + "\n")
+    time.sleep(0.5)  # biar keliatan animasinya
+
+def is_safe(row, col):
+    # cek kolom atas
+    for i in range(row):
+        if board[i][col] == "Q":
+            return False
+
+    # diagonal kiri atas
+    i, j = row - 1, col - 1
+    while i >= 0 and j >= 0:
+        if board[i][j] == "Q":
+            return False
+        i -= 1
+        j -= 1
+
+    # diagonal kanan atas
+    i, j = row - 1, col + 1
+    while i >= 0 and j < N:
+        if board[i][j] == "Q":
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+def solve(row):
+    if row == N:
+        print("Solusi ditemukan:\n")
+        print_board()
+        return True
+
+    for col in range(N):
+        print(f"Mencoba posisi ({row}, {col})")
+        
+        if is_safe(row, col):
+            board[row][col] = "Q"
+            print_board()
+
+            if solve(row + 1):
+                return True
+
+            # backtracking
+            print(f"Backtrack dari ({row}, {col})")
+            board[row][col] = "."
+            print_board()
+        else:
+            print(f"Posisi ({row}, {col}) tidak aman\n")
+
+    return False
+
+# Jalankan
+solve(0)
